@@ -1,0 +1,24 @@
+[project]
+name = "extra-places-ev"
+version = "1.0.0"
+description = "What are promotional each-way extra places worth? Settled bets across UK and Irish racing, 2023-2026."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["eachway*"]
+
+[tool.ruff]
+line-length = 100
+
+# Pinned explicitly so CI gives the same answer as a local run, whatever ruff's
+# defaults become: pyflakes, the import rules, and import ordering.
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

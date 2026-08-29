@@ -1,0 +1,35 @@
+================================================================
+ PRE-REBUILD EVIDENCE MANIFEST
+ Written 2026-08-12 07:48:21 UTC BEFORE run_after_scrape steps executed.
+
+ WHY: ev-cheltenham is NOT a git repository (no .git anywhere).
+ PRE_REGISTRATION_2026-08-11.md section 7 says to 'git log this file,
+ then git log the results'. That check CANNOT BE RUN. This manifest is
+ the weaker substitute: SHA-256 + mtime of the pre-registration and of
+ every input, recorded before any of them is regenerated.
+ An mtime is not a commit hash. Say so when quoting this.
+================================================================
+
+FILE                                           MTIME_UTC                   BYTES  SHA256
+PRE_REGISTRATION_2026-08-11.md                 2026-08-11 18:28:49          7736  f827b0bea4a3873da84c11fbad027b13b7bbbb5422766da2d6bd619ea6d74869
+AUDIT_2026-08-10.md                            2026-08-11 14:46:16         22267  d844c36fcebe735e9ec61a4dcb1c84fbea82fd378c8d3911e56ee0411ee6b2f6
+README.md                                      2026-08-11 18:33:42         21055  3232cb07673e356d944e84398e0b077cc89975aadd3712060e4c1fef30773c90
+RESULTS.md                                     2026-08-05 07:58:21         15111  47cf5ca533155182032f1fbb045ddae7a140e9bcec6a64031a014d66bf221b6d
+data/processed/scraped_results.csv             2026-08-12 01:08:55      22527705  112516adf8be624fd564e87efa472f9aa667c3f02bc339aad1fb1ef62aaee44a
+data/processed/quotes_bfh.csv.gz               2026-08-11 18:32:15      17847224  ec9394ce28549398c649094387fd5c3b76176bd511600123c6b1a2bf5283b218
+data/processed/merged_positions.json.gz        2026-08-07 21:06:36        789481  c2a7b4b09c98660bdc6f19dada6a614d13e2b42afbf32735632516097708a6a0
+data/processed/validation_scrape.csv           2026-08-10 00:13:24        421746  fce220e5306b70139898afc15c07d60da2c5fdfd34162d72a47ac1a2d7457028
+ev_cheltenham/promo_terms.py                   2026-08-11 14:43:23         21836  504fde551057bfb56ee11b12f874f1b47e9670ec42dfafe9cbf6f0899c9e3b84
+ev_cheltenham/results_merge.py                 2026-08-11 18:30:30          9448  a0c4eb3801809d76452e91bbbbd4616579d91545d6375fcf914fe4418319e523
+ev_cheltenham/fair_value.py                    2026-08-09 23:26:04         10216  0899d56ccf39357b73dde93b5aeb3dc430008ab1ecf58c84903e0518ae779478
+scripts/field_cells.py                         2026-08-11 18:30:54          8269  47d93b82ac422c3b8dce30f81c3cbcbd795398151d0c7e2033c52751ceb901eb
+scripts/build_quote_extract.py                 2026-08-11 18:30:30          6913  1514fc98e5cdb383facbd9888672d4ab74e133332540e2b239e67090ec09da75
+scripts/promo_backtest.py                      2026-08-11 14:09:03         13157  2a2c8c468a45983dadb3bcff98cda43fb7db0b047ee63f98e17f2aecc2d6ecc1
+scripts/unsettled_runners.py                   2026-08-11 13:35:05          6278  88789abb92179158d1ae48e6ba064009e2e4401230d5ac402427842442440268
+run_after_scrape.bat                           2026-08-11 18:33:13          4721  a963b77fa7ed900f2c22b9eab09ea643a5a22e093ddc08cc848030f6b8304b07
+run_scrape.bat                                 2026-08-11 15:16:03          3519  1ccc27ce7d71673b87a052a24a433f81d73b5a86a02bdd7e46a7c273fdfcab77
+
+ORDERING CHECK (the thing section 7 wanted):
+  PRE_REGISTRATION mtime : 2026-08-11 18:28:49 UTC
+  scraped_results.csv    : 2026-08-12 01:08:55 UTC
+  -> pre-registration precedes the data it describes by ~6h40m, on mtimes.

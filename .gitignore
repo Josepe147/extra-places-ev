@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Data — never commit raw or processed market data.
+# The repo must stay runnable from public sources, not shipped with them.
+# The whole directory, belt and braces: in this tree `data/` is a junction to the
+# archive in ev-cheltenham, and nothing under it may ever be committed.
+data
+data/
+data/raw/
+data/processed/
+
+# The Racing API archive. This is a LICENCE requirement, not a preference:
+# support confirmed 6 Aug 2026 that local caching and published analysis are both fine, but
+# that reselling or redistributing the raw data is prohibited — explicitly including
+# republishing it as a bulk file. Findings belong in this repo; the archive does not.
+data/live/
+*.parquet
+*.tar
+*.bz2
+
+# Credentials. The Racing API username/password live in .env, which is sourced into the
+# environment at run time (see README "Credentials"). It must never be committed — the repo
+# is intended to go public as a work sample.
+.env
+.env.*
+!.env.example
+
+# Keep small fixtures used by tests — these ARE committed on purpose
+!tests/fixtures/*.csv
+
+# Outputs
+runs/
+*.pt
+*.ckpt
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Added 13 Aug 2026 when the repo was finally put under version control.
+# cache/ is 16,088 scraped HTML pages (~229 MB of it orphaned by the 12-hour-clock fix).
+# _to_delete/ is transfer scratch. Neither belongs in history.
+cache/
+_to_delete/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+
+# Working directory that is not part of the repo. Kept locally, never published.
+_to_delete/
+logs/
+
+# Stray self-test output
+read
+start
