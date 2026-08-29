@@ -15,6 +15,12 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["eachway*"]
 
+# Put the repo root on sys.path so a bare `pytest` works for anyone who clones.
+# `checks` is a package but not an installed one (only `eachway` ships), and bare
+# `pytest` does not add the working directory the way `python -m pytest` does.
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
 [tool.ruff]
 line-length = 100
 
