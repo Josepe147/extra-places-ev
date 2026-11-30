@@ -88,10 +88,13 @@ from _ratelimit import AdaptiveLimiter, polite_get  # noqa: E402
 
 # Optional. If it will not import, recording continues without alerts -- the price path is
 # irreplaceable and a notification is not, so alerting is never allowed to be load-bearing.
+sys.path.append(str(Path(__file__).resolve().parents[1] / "part2_live_prices"))
 try:
     import live_value
-except Exception:                                                       # pragma: no cover
+    ALERT_IMPORT_ERROR = ""
+except Exception as exc:                                                # pragma: no cover
     live_value = None
+    ALERT_IMPORT_ERROR = f"{type(exc).__name__}: {exc}"
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "data" / "live" / "odds_recorder"
@@ -422,6 +425,8 @@ def main() -> None:
 
     print(f"  {claim_single_instance()}")     # exits here if a copy is already running
     print(f"  {keep_awake(True)}")
+    if ALERT_IMPORT_ERROR and not a.no_alerts:
+        print(f"  ⚠ alerts are OFF, live_value did not import ({ALERT_IMPORT_ERROR})")
     try:
         _run_loop(a, session, limiter)
     finally:

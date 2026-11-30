@@ -27,7 +27,7 @@ python part1_extra_places/headline.py
 ```
 extra-places-ev/
 │
-├── part1_extra_places/          THE RESULT — finished, pre-registered
+├── part1_extra_places/          THE RESULT — finished
 │   ├── headline.py                  the four ROI rows above, in one command
 │   ├── promo_backtest.py            same settlement, broken down by year and place count
 │   └── README.md                    why four rows and not two; what it does NOT show
@@ -59,14 +59,15 @@ extra-places-ev/
 │   ├── score_fair_sources.py        regenerates the log-loss table and overround bands
 │   └── README.md                    what is and is not established
 │
-├── tests/                       41 tests over the settlement logic and the panel audit
+├── tests/                       43 tests: settlement logic, panel audit and alerter
 │   ├── test_promo_terms.py          34
 │   ├── test_panel_audit.py           7
-│   └── fixtures/sp_sample_real.csv
+│   └── test_alerter.py               2
 │
 ├── docs/                        THE EVIDENCE CHAIN
-│   ├── PRE_REGISTRATION_2026-08-11.md    the analysis and three predictions, fixed in advance
-│   └── PRESCRAPE_MANIFEST_2026-08-12.txt SHA-256 of every input, taken before results were pulled
+│   ├── PRE_REGISTRATION_2026-08-11.md    plan and three predictions for a later data extension
+│   ├── PRE_REGISTRATION_NOTES.md         what it covers, its timing evidence and old file names
+│   └── PRESCRAPE_MANIFEST_2026-08-12.txt SHA-256 of the inputs, recorded before the rebuild
 │
 ├── .github/workflows/ci.yml     ruff + pytest on every push
 ├── README.md
@@ -131,9 +132,14 @@ Whether the edge survives contact with prices that move. See its
 
 ### `docs/` — the evidence chain
 
-[`PRE_REGISTRATION_2026-08-11.md`](docs/PRE_REGISTRATION_2026-08-11.md) fixes the analysis and
-three predictions in advance; [`PRESCRAPE_MANIFEST_2026-08-12.txt`](docs/PRESCRAPE_MANIFEST_2026-08-12.txt)
-is the SHA-256 manifest taken before the results were pulled. The manifest lists the library
+[`PRE_REGISTRATION_2026-08-11.md`](docs/PRE_REGISTRATION_2026-08-11.md) was written for a later
+extension of the sample, and sets out that analysis and three predictions. **It does not cover
+the result above, the +10.30pp gain against the best standard terms actually available, where
+both sides still lost money. That result is not pre-registered and not out of sample.**
+[`PRE_REGISTRATION_NOTES.md`](docs/PRE_REGISTRATION_NOTES.md) explains the old file names and the
+limits of the timing evidence.
+[`PRESCRAPE_MANIFEST_2026-08-12.txt`](docs/PRESCRAPE_MANIFEST_2026-08-12.txt) is the SHA-256
+manifest recorded after the scrape and before the results were rebuilt. The manifest lists the library
 under its former directory name and is left exactly as it was recorded — editing it would defeat
 its purpose. The pre-registration was written
 2026-08-11 18:28 and the results file 2026-08-12 01:08, six hours and forty minutes later.
@@ -147,7 +153,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-41 tests over the settlement logic and the panel audit. `ruff check .` is clean; the rule set is
+43 tests over the settlement logic, the panel audit and the alerter. `ruff check .` is clean; the rule set is
 pinned in `pyproject.toml` so CI and a local run give the same answer.
 
 ## Credentials

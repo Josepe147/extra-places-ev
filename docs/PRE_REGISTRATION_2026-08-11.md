@@ -57,7 +57,7 @@ The check is on **parsed races**, never on pages cached.
 
 ## 2. The primary analysis, fixed now
 
-Unchanged from `checks/field_cells.py` as it stands today:
+Unchanged from `scripts/field_cells.py` as it stands today:
 
 - **Population**: handicaps and non-handicaps with an each-way market, `field_size >= 5`, with
   settlement. Runners absent from settlement are **dropped**, not booked as losers.
@@ -117,7 +117,7 @@ keys on its own id). The 2023 missing-runner rate was 8.6% against 0.2–0.4% la
 ## 5. What will NOT be done
 
 - **No new cell definitions.** Not by going, not by course, not by class, not by month.
-- **No threshold tuning.** The EV threshold in the opportunity scan (superseded by `part2_live_prices/backtest.py`) stays where it is.
+- **No threshold tuning.** The EV threshold in `opportunities.py` stays where it is.
 - **No dropping of the losing cells** from any table, ever.
 - **No re-running with a different `MIN_FIELD` and quoting whichever looks better.**
 - **No quoting of the pooled ALL row without the per-cell table beside it.**

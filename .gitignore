@@ -31,9 +31,6 @@ data/live/
 .env.*
 !.env.example
 
-# Keep small fixtures used by tests — these ARE committed on purpose
-!tests/fixtures/*.csv
-
 # Outputs
 runs/
 *.pt

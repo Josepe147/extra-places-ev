@@ -1,7 +1,7 @@
 """Live value detection and alerting, driven by the recorder's polls.
 
     set NTFY_TOPIC=some-long-private-string      (then install the ntfy app, subscribe)
-    python part2_live_prices/record_odds.py                 alerts now fire
+    python data_pull/record_odds.py                         alerts now fire
 
     python part2_live_prices/live_value.py --test           send a test notification, nothing else
     python part2_live_prices/live_value.py --replay 2026-08-17   what WOULD have fired, from raw payloads
@@ -29,9 +29,9 @@ Three conditions, all from the project's own measurements rather than taste:
      deep enough on those races that the EV estimate means what it says.
      Source: STRATEGY_BACKTEST_2026-08-13.md, the `gap` column.
 
-  2. **A complete exchange book.** Normalising over a partial book inflates every remaining
-     runner's probability, which manufactures value that is not there. Races missing any
-     exchange price are skipped and counted, never patched.
+  2. **A complete book.** Normalising over a partial book inflates every remaining runner's
+     probability, which manufactures value that is not there. Every runner needs a fair price
+     from enough sources. A race where any runner lacks one is skipped, never patched.
 
   3. **Race-level, not runner-level.** Joseph asked for "a race with a lot of value", and a
      single marginal runner is noise. Default: two or more runners above +10%, OR any single
