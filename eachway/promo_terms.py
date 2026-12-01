@@ -2,29 +2,19 @@
 
 WHY THIS MODULE EXISTS
 ======================
-HEADLINE (26,781 bets, 16+ runner handicaps by archive `field_size`, 2023-2026):
+HEADLINE (26,781 settled runners, 16+ runner handicaps by archive `field_size`, 2023-2026):
     best STANDARD-TERMS offer available    -15.73%
     most places available                   -5.43%
-    -> REALISABLE VALUE OF EXTRA PLACES    +10.30pp   <- QUOTE THIS ONE
+    gain from the most places              +10.30pp against the best standard terms actually
+                                           available. Both sides still lost money.
 
 ⚠ Three baselines exist and they are NOT interchangeable. Rolling the most-places offer back to
-4 places while keeping ITS OWN denominator gives -25.52% and an effect of +20.09pp -- but in
-this population nearly every promotional offer is at 1/5, so that baseline is "4 places at 1/5",
-a product nobody sells and worse than standard terms. It is a clean decomposition of the place
-count alone and a wrong answer to "what was the promotion worth". Same book at real 4 @ 1/4:
-+12.60pp. Corrected 11 Aug 2026; the docstring previously headlined +17.43pp.
+4 places while keeping ITS OWN denominator gives -25.52% and an effect of +20.09pp. Where that
+denominator is 1/5, the baseline is worse than standard terms. It isolates the place count and
+does not show what the promotion was worth. Same book at real 4 @ 1/4: +12.60pp.
 
-⚠ WIDER POPULATION. `has_each_way_market` + the full `standard_terms` table cover 13,163 settled
-races and 134,621 bets, nine times the above. Every field-size cell is positive in sample and
-held out on 2026, all 20 CIs excluding zero. `checks/field_cells.py`.
-
-🔴 THIS DOCSTRING PREVIOUSLY ENDED "The effect DECAYS over time: +20.92pp (2023), +21.96 (2024),
-+15.29 (2025), +13.20 (2026)." RETIRED 10 Aug 2026. That series is a maximum taken over a
-changing bookmaker panel -- see the fixed-panel warning further down this docstring, which was
-written before the series was computed and then not applied. On the eleven books present in
-every year the 2023->2026 change is +0.48pp, CI [-1.36, +2.26]. Sky Bet supplied the most
-places on 62% of 2023 bets and 0% of 2026 bets because the vendor stopped carrying it, not
-because it stopped promoting. `checks/panel_audit.py`, `AUDIT_2026-08-10.md` §1.
+⚠ Periods are not like for like, because the bookmakers in the archive change over time.
+See `checks/panel_audit.py`.
 
 The original Tier 2 analysis could not observe each-way terms. It knew bookmaker prices and
 finishing positions, so it asked a *counterfactual*:
@@ -94,8 +84,8 @@ therefore computed per runner:
   3. `best_at_standard` -- the SAME book and SAME price as (2), but settled as though it had
                     offered only standard places.
 
-(2) minus (3) isolates the place-count effect **at constant price**. (2) minus (1) is what a
-punter actually experienced, price differences included. Quoting only one of these is how the
+(2) minus (3) isolates the place-count effect **at constant price**. (2) minus (1) is the
+comparison between offers recorded in the archive, price differences included. Quoting only one of these is how the
 old analysis ended up with a number it could not defend.
 
 STANDARD TERMS
@@ -201,7 +191,7 @@ def is_handicap(race: dict) -> bool:
 
 
 def field_bucket(n: int) -> str:
-    """Pre-registered field-size cells. Fixed here so no analysis can redraw them later."""
+    """Field-size groups, fixed here so that every analysis uses the same ones."""
     if n <= 7:
         return "05-07"
     if n <= 11:

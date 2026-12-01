@@ -18,31 +18,22 @@ The price path cannot be re-fetched; a missed notification can. Every entry poin
 the caller in try/except, this module raises nothing outward, and it writes no state the recorder
 depends on. If alerting dies, recording continues.
 
-THE BAR, AND WHY IT IS SET WHERE IT IS
-======================================
-Three conditions, all from the project's own measurements rather than taste:
+THE BAR
+=======
+Three conditions:
 
-  1. **Major races only.** This is not a preference, it is the finding. On ordinary races the
-     modelled EV overshoots realised return by +4.5pp at threshold 0 rising to +25.9pp at
-     threshold 0.20 -- textbook winner's curse, selecting on estimation error. On Class 1-2 and
-     on prize >= £20k the same gap is roughly ZERO at every threshold. The exchange market is
-     deep enough on those races that the EV estimate means what it says.
-     Source: STRATEGY_BACKTEST_2026-08-13.md, the `gap` column.
+  1. **Major races only.** Class 1-2, a pattern race, or a prize of at least £20,000. This was
+     chosen from earlier testing on past data. It has not been shown to hold out of sample.
 
   2. **A complete book.** Normalising over a partial book inflates every remaining runner's
      probability, which manufactures value that is not there. Every runner needs a fair price
      from enough sources. A race where any runner lacks one is skipped, never patched.
 
-  3. **Race-level, not runner-level.** Joseph asked for "a race with a lot of value", and a
-     single marginal runner is noise. Default: two or more runners above +10%, OR any single
-     runner above +20%.
+  3. **Race level, not runner level.** A single marginal runner is not enough. By default it
+     takes two or more runners above +10%, OR any single runner at +20% or more.
 
-⚠ WHAT THE EVIDENCE DOES AND DOES NOT SUPPORT. Say this to yourself before acting on a ping.
-In sample the selection rule returns +10.20% [+3.22, +17.98] against a bet-everything control of
--4.10%. **Out of sample it is -0.65% on 463 bets with an interval nearly thirty points wide --
-which is no answer at all.** So these alerts flag *what the rule would pick*, and the rule is
-demonstrably better than betting everything and NOT demonstrably profitable. Treat a ping as a
-prompt to look, not as a signal to stake.
+⚠ These alerts have not been shown to make money. An alert shows what the rule would pick.
+Treat it as a prompt to look, not as a signal to stake.
 """
 from __future__ import annotations
 
@@ -135,27 +126,16 @@ def evaluate(race, now):
                if str(r.get("jockey", "")).upper() != "NON-RUNNER"]
     if len(runners) < 5:
         return None
-    # 🔴 CHANGED 23 Aug 2026. This used `exchange_price()`, which reads Betfair ALONE
-    # (`fair_value.EXCHANGES = ("Betfair Exchange",)`). On 20-21 Aug a backtest showed that half
-    # of a strategy's qualifying offers existed only because Betfair disagreed with Smarkets and
-    # Matchbook, on illiquid longshots where a last traded price is one small bet at a silly
-    # number. The alerter inherited exactly that fault, and it showed: alerts fired at +62%,
-    # +68% and +117.4% EV between 19 and 22 Aug -- figures no real promotional edge produces.
+    # Changed 23 Aug 2026. This used `exchange_price()`, which reads Betfair Exchange alone.
+    # On thinly traded long shots that price could differ sharply from other exchanges and make
+    # an offer look far better than it was.
     #
-    # Fair value is now the median of EVERY source except the book being priced, which scored
-    # best on log loss against 107 settled races AND is twenty times better calibrated in
-    # backtest (predicted +11.9% vs realised +16.9%, against +13.3% vs +132.8% for the exchange
-    # median). Normalisation moves proportional -> power for the same reason: it won at every
-    # window for every source, 40 of 40 comparisons.
+    # Fair value is now the median of every source, with the margin removed by the power method.
     #
-    # ⚠ CORRECTED 23 Aug 2026 (second pass). An earlier version of this comment said each runner
-    # is priced against the crowd EXCLUDING its own best book. It is not -- `exclude=None` below
-    # means every source votes, the book being judged included. `backtest.py` DOES exclude it
-    # (`all_source_price(q, a.book)`), so the live alerter is not running quite the estimator the
-    # backtest validated. Excluding per book would need one Monte Carlo per book per race, and
-    # with ~33 sources the median barely moves; the direction is conservative, because the
-    # outlier being backed drags the median toward itself and LOWERS measured EV. Say this out
-    # loud whenever a live number is quoted beside a backtest number.
+    # ⚠ `exclude=None` means every source votes, including the book being judged. `backtest.py`
+    # leaves that book out (`all_source_price(q, a.book)`), so the alerter and the backtest do
+    # not use quite the same estimate. Say so whenever a live number is quoted beside a
+    # backtest number.
     prices = [all_source_price({e.get("bookmaker"): e.get("decimal")
                                 for e in (r.get("odds") or [])}, exclude=None)
               for r in runners]
@@ -207,8 +187,8 @@ def compose(race, secs, picks) -> tuple[str, str]:
     for p in picks[:6]:
         lines.append(f"{p['ev']:+6.1%}  {p['horse'][:20]:<20} {p['book'][:12]:<12} "
                      f"{p['dec']}  {p['places']}pl@1/{int(p['denom'])}")
-    lines += ["", "book complete · EV vs the median of every other source",
-              "⚠ in-sample rule. Out of sample: 463 bets, no answer."]
+    lines += ["", "book complete · EV vs the median of every source",
+              "⚠ in-sample rule. Not shown to be profitable out of sample."]
     return head, "\n".join(lines)
 
 

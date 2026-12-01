@@ -85,7 +85,7 @@ def build(min_runners: int = 5, out: Path = OUT, verbose: bool = True) -> dict:
         w = csv.writer(fh)
         w.writerow(FIELDS)
         for fp in sorted(CARDS.glob("*.json.gz")):
-            date = fp.stem
+            date = fp.name[:10]             # fp.stem still ends in ".json"
             stats["files"] += 1
             with gzip.open(fp, "rt") as g:
                 cards = json.load(g).get("racecards", [])

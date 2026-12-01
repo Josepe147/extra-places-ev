@@ -24,17 +24,10 @@ slice -- the cash-out margin sits on top of the margin already in the original p
 measured what Bet365 actually offers on a promotional each-way bet. Until someone records a few
 real quotes, treat 10% as a placeholder and run --cashout-haircut 0 to see the optimistic bound.
 
-⚠ Under the recommended fair price the exit rule NEVER FIRED across 20 bets. The 28 exits seen
-under the old single-source method were not a strategy; they were the symptom of 28 entries that
-should not have been made.
-
 WHAT IS AND IS NOT ESTABLISHED
 ==============================
-Four days of data. Twenty settled bets across six races. **No profit figure here is
-significant** -- clustered by race, every entry threshold's confidence interval includes zero.
-Do not read the ROI column as a result. What the method rests on is in `README.md`: the fair
-price passes tests the old one fails, and the strategy now bets the population it was designed
-for rather than 100/1 shots on standard terms.
+The recorded price paths cover a short period and too few bets to judge a return. Nothing here
+shows that the rule makes money. See `README.md`.
 """
 from __future__ import annotations
 
@@ -108,7 +101,7 @@ def main() -> None:
                          "(recommended); consensus = the three exchanges; betfair = the old way")
     ap.add_argument("--cashout-haircut", type=float, default=0.10,
                     help="bookmaker margin taken off fair value at cash-out (0.10 = the public figure)")
-    ap.add_argument("--no-guards", action="store_true", help="disable the overround guard and EV cap")
+    ap.add_argument("--no-guards", action="store_true", help="disable the overround guard and the sanity limit")
     a = ap.parse_args()
 
     positions = load_positions(verbose=False)
@@ -250,7 +243,7 @@ def main() -> None:
     print(f"final bankroll  : {bank:.2f}")
     if rejected:
         print(f"\nsnapshots rejected: {dict(rejected)}")
-    print("\n⚠ Every interval here includes zero. Read the population columns, not the ROI.\n")
+    print("\n⚠ A small sample. Nothing here shows that the rule makes money. Read the interval.\n")
 
 
 if __name__ == "__main__":

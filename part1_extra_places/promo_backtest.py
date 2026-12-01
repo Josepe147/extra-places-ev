@@ -94,7 +94,7 @@ def main() -> None:
     books_seen = Counter()
 
     for fp in sorted(CARDS.glob("*.json.gz")):
-        date = fp.stem
+        date = fp.name[:10]                 # fp.stem still ends in ".json"
         if args.start and date < args.start:
             continue
         if args.end and date > args.end:
@@ -207,9 +207,8 @@ def main() -> None:
     print("  comparison bet is by definition the one you did not place.")
     print()
     print("  A. REALISABLE      2 minus 1   most places, vs the best standard-terms offer that")
-    print("                                 actually existed in the market at the same moment.")
-    print("                                 ⭐ QUOTE THIS ONE. Both sides are bets you could")
-    print("                                 have placed. It is what a punter captures.")
+    print("                                 is recorded in the archive. ⭐ The main result.")
+    print("                                 Recorded offers, not proof they could be taken.")
     print("  B. SAME PRICE      2 minus 4   most places, vs the SAME book at real standard")
     print("                                 terms. Removes price shopping; credits you with a")
     print("                                 price only the promoting book was offering.")

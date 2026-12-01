@@ -1,15 +1,12 @@
-# Part 1 — what promotional extra places are worth
+# Part 1: what promotional extra places are worth
 
-**One question, one command, one number.**
-
-UK and Irish bookmakers advertise extra each-way places on big-field handicaps. Standard terms
-on a 16+ runner handicap are 4 places at 1/4; a book running a promotion might offer 5, 6 or 7.
-This asks what taking the promotion actually returned, against taking the best standard offer
-instead, across every such race in the data.
+Some UK and Irish bookmakers pay extra each-way places on big-field handicaps. On a handicap with 16 or more runners, standard terms are four places at a quarter of the odds. This part asks what taking the most places returned, compared with the best standard terms actually available on the same runner. It covers April 2023 to August 2026.
 
 ```bash
 python part1_extra_places/headline.py
 ```
+
+The command needs data that is not in this repository. See [Data and reproduction](../README.md#data-and-reproduction).
 
 ## The result
 
@@ -23,53 +20,32 @@ population: handicaps with 16+ runners
   3  same book, price AND fraction, 4 places     -25.52%   [ -27.35,  -23.54]
   4  same book & price, real 4 places @ 1/4      -18.03%   [ -19.97,  -15.94]
 
-  A. REALISABLE     2 - 1   vs the best standard offer that existed   +10.30pp
-  B. SAME PRICE     2 - 4   vs the same book at real standard terms   +12.60pp
-  C. DECOMPOSITION  2 - 3   vs the same book at 4 places / its own 1/5 +20.09pp
+  A. REALISABLE     2 - 1   vs the best standard offer that existed       +10.30pp   <-- main result
+     95% CI on gain A, races resampled together: [+9.38, +11.28]pp
+  B. SAME PRICE     2 - 4   vs the same book at real standard terms      +12.60pp
+  C. DECOMPOSITION  2 - 3   vs the same book at 4 places / its own 1/5  +20.09pp   <-- not a placeable bet
 ```
 
-*Verified output, 21 August 2026. The four ROIs match the originally published figures to the
-digit. Interval endpoints move by about 0.1pp between runs because the race-clustered bootstrap
-resamples in whatever order the racecards are globbed — the point estimates do not move.*
+Run on 1 December 2026, using finishing positions saved on 21 August 2026.
 
-**A is the number.** Both sides are bets that existed and could have been placed, so it is what
-a punter captures by shopping for the promotion instead of taking standard terms.
+## How to read it
 
-Confidence intervals are race-clustered — runners in the same race share a result, so treating
-bets as independent would understate them.
+- **A is the main result.** It is the gain against the best standard terms actually available. Rows 1 and 2 both lost money.
+- **The offers in rows 1 and 2 are recorded in the archive.** That does not show that they could still be taken, or how much could be staked.
+- **B is a calculated comparison.** It keeps the bookmaker and price from row 2 and settles them at four places at a quarter.
+- **C isolates the number of places.** It cuts row 2 to four places but keeps its fraction. Where that fraction is a fifth, the result is worse than standard terms, so C is not what the promotion was worth. It is about ten points larger than A, so the two should not be mixed up.
 
-## What this does not show
+Whole races are resampled for the intervals, because runners in one race share a result. Files are read in a fixed order and the random seed is fixed.
 
-⚠ **Row 1 and row 2 are both losing bets.** The finding is a *difference*: extra places are worth
-about ten points more than standard terms. It is not that backing every promotional runner makes
-money — it loses 5.43%.
+## A wider sample
 
-Turning a difference into a profit needs a **selection layer**: deciding which runners to back.
-That is a separate and much weaker claim, measured on a small fraction of the data, and it is
-where [Part 2](../part2_live_prices/) now lives.
+[`checks/field_cells.py`](../checks/field_cells.py) repeats the comparison across ten groups, split by field size and by handicap or non-handicap. For 2023 to 2025, the gain against the best standard offer for each group's terms was 7.39 points, and both sides lost (-8.15% against -15.80%). It is a different sample from the 10.30 figure, so the two should not be compared directly. It was rerun on 1 December 2026 and needs [`checks/build_quote_extract.py`](../checks/build_quote_extract.py) to be run first.
 
-⚠ **Row C is the trap.** Rolling the place count back while keeping the promotion's own 1/5
-fraction produces "4 places at 1/5" — a product nobody sells, and worse than standard terms. It
-is a clean decomposition and a bad answer to "what was the promotion worth", because the
-comparison bet could not have been placed. Quoting C instead of A inflates the effect by ten
-points, and it survives right up until someone asks which bookmaker was offering it.
+## Choices that affect the result
 
-⚠ **The +10.30pp figure is the 16+ runner population.** A wider ten-cell population gives
-+7.39pp (−15.80% → −8.15%). They are different samples and are easy to confuse.
+- **A runner with no recorded result is left out, not counted as a loser.** This removed 651 of 27,432 runners, 586 of them from 2023.
+- **Standard terms depend on field size and on whether the race is a handicap.** A 20-runner race that is not a handicap pays three places at a fifth, so four places there is an extra place.
 
-## Where the work is
+## Where the code is
 
-`headline.py` is deliberately thin — it selects the population, loops, and totals. The each-way
-identity, the terms table, and the edge-case decisions live in
-[`eachway/promo_terms.py`](../eachway/promo_terms.py), which is unit tested.
-
-Two decisions in that module are worth reading before quoting anything:
-
-- **A horse missing from the settlement source is dropped, not booked as a loser.** It was 651 of
-  27,432 bets and concentrated in the window settled by a name-matched scrape, so the bias
-  tracked the *data source* rather than the sport.
-- **Standard terms depend on field size and on whether the race is a handicap.** A 20-runner
-  maiden is still 3 places at 1/5, so an offer of 4 places there *is* promotional.
-
-Full derivation, audits, pre-registration and the reproduction report:
-[`docs/`](../docs/).
+`headline.py` selects the races, loops over them and adds up the returns. The each-way settlement and the terms table are in [`eachway/promo_terms.py`](../eachway/promo_terms.py), which has unit tests.

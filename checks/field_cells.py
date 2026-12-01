@@ -7,21 +7,21 @@ WHY EVERY CELL GETS PRINTED
 Part 2 analysed 16+ runner handicaps only: 1,437 races out of an archive of 39,987. That was
 never a measured choice -- `standard_terms()` implemented the 16+ rule and raised for
 everything else, so a missing branch became the sample definition. With the full UK terms table
-written the population is **13,165 settled races and 134,621 bets**, about nine times larger.
+written, the same comparison can be made across ten field-size and handicap groups.
 
 The risk that comes with it is obvious and worth naming: ten cells, a selection rule in each,
 and one will look profitable from noise alone. That is how the project's own banned +26% figure
 came about -- a slice chosen after seeing the returns. So this script is built to make that
 hard rather than to avoid the data:
 
-  * **The cells are pre-registered**, in `promo_terms.field_bucket`, not chosen here.
+  * **The cells are fixed** in `promo_terms.field_bucket`, not chosen here.
   * **Every cell is printed**, including the losers. A table with only the good rows in it is
     not evidence; it is a filter applied to noise.
   * **Availability is computed separately from returns.** "Does the promotion exist here?" uses
     only the offers and no outcomes, so it cannot be accused of chasing P&L -- and it is what
     justified extending past 16 runners in the first place.
-  * **2026 is held out.** Cells are read on 2023-2025 and the same numbers reported for 2026,
-    so an effect that only exists in-sample is visible as such rather than pooled away.
+  * **2026 is shown separately**, so a difference between periods is visible rather than pooled
+    away. It is not a clean hold-out.
 
 THE THREE BASELINES, AGAIN
 ==========================
@@ -143,22 +143,22 @@ def main() -> None:
     df["year"] = df["date"].str[:4]
     print(f"population: {df['race_id'].nunique():,} settled races, "
           f"{df.groupby(['race_id','horse_id']).ngroups:,} runners, {len(df):,} quotes")
-    print("cells are pre-registered in promo_terms.field_bucket; every cell is printed,")
+    print("cells are fixed in promo_terms.field_bucket; every cell is printed,")
     print("including the losing ones. 'promo' uses offers only and no outcomes.")
 
     p = pick(df)
     report(p[p["year"] < HOLDOUT_YEAR], "IN SAMPLE  (2023-2025)   value vs the best "
                                         "standard-terms offer available")
-    report(p[p["year"] == HOLDOUT_YEAR], f"HELD OUT   ({HOLDOUT_YEAR})          same "
-                                         f"measurement, never used to choose anything")
+    report(p[p["year"] == HOLDOUT_YEAR], f"SEPARATE   ({HOLDOUT_YEAR})          same "
+                                         f"measurement, not a clean hold-out")
 
-    # PRE_REGISTRATION §4: the primary table, recomputed WITHIN each settlement source.
-    # Committed to before the small-field scrape landed. If the two disagree by more than the
-    # intervals allow, the pooled number does not get quoted without that stated.
+    # The primary table again, WITHIN each results source, as set out in section 4 of
+    # PRE_REGISTRATION_2026-08-11.md. If the two disagree by more than the intervals allow,
+    # the pooled number should not be quoted without saying so.
     for src in ("scrape", "api"):
         sub = p[p["source"] == src]
         if len(sub) > 500:
-            report(sub, f"SOURCE = {src.upper()}   (pre-registered split -- do the two agree?)")
+            report(sub, f"SOURCE = {src.upper()}   (split by results source -- do the two agree?)")
         else:
             print(f"\n  source={src}: only {len(sub):,} bets, too few to split. Not reported.")
 
